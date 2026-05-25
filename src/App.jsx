@@ -1,9 +1,12 @@
-import { AppRoutes } from './routes/AppRoutes';
+import QueryProvider from './app/providers/QueryProvider';
+import AppRoutes from './routes/AppRoutes';
 
 function App() {
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900">
-      <AppRoutes />
+    <div className="min-h-screen bg-background text-text">
+      <QueryProvider>
+        <AppRoutes />
+      </QueryProvider>
     </div>
   );
 }

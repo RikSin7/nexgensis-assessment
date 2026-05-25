@@ -1,5 +1,8 @@
-import React from 'react';
+  
+function ErrorState() {
+  return (
+    <div>ErrorState</div>
+  )
+}
 
-export const ErrorState = () => {
-  return <div>An Error Occurred</div>;
-};
+export default ErrorState

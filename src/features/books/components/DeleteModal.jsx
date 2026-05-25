@@ -1,5 +1,7 @@
-import React from 'react';
+function DeleteModal() {
+  return (
+    <div>DeleteModal</div>
+  )
+}
 
-export const DeleteModal = () => {
-  return <div>Delete Modal</div>;
-};
+export default DeleteModal

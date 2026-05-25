@@ -1,3 +1,5 @@
-export const filterBooks = (books, query) => {
+function filterBooks(books, query) {
   return books;
-};
+}
+
+export default filterBooks

@@ -1,5 +1,5 @@
-import React from 'react';
-
-export const GenreFilter = () => {
+function GenreFilter() {
   return <div>Genre Filter</div>;
-};
+}
+
+export default GenreFilter
