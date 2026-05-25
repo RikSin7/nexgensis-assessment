@@ -12,7 +12,6 @@ function BooksPage() {
             <h2 className="text-3xl font-bold">
               Books Dashboard
             </h2>
-
             <p className="text-gray-600">
               Manage your books efficiently.
             </p>
