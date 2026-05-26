@@ -1,5 +1,21 @@
-function filterBooks(books, query) {
-  return books;
-}
+export default function filterBooks(books = [], searchTerm = '', selectedGenre = '') {
+  if (!Array.isArray(books)) {
+    return [];
+  }
 
-export default filterBooks
+  let filtered = [...books];
+
+  if (searchTerm && searchTerm.trim()) {
+    const term = searchTerm.toLowerCase();
+    filtered = filtered.filter(book =>
+      book.title?.toLowerCase().includes(term) ||
+      book.author?.toLowerCase().includes(term)
+    );
+  }
+
+  if (selectedGenre) {
+    filtered = filtered.filter(book => book.genre === selectedGenre);
+  }
+
+  return filtered;
+}

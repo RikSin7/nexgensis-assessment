@@ -27,6 +27,7 @@ function BooksPage() {
   const availableGenres = [
     ...new Set((books ?? []).map(book => book.genre)),
   ];  
+
   //handlers
   const handleAddBook = () => {
     setEditingBook(null);
