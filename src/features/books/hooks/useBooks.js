@@ -6,7 +6,6 @@ export default function useBooks() {
     data: books = [],
     isLoading,
     error,
-    refetch,
   } = useQuery({
     queryKey: ['books'],
     queryFn: fetchBooks,
@@ -16,6 +15,5 @@ export default function useBooks() {
     books,  
     isLoading,
     error,
-    refetchBooks: refetch,
   };
 }

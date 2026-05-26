@@ -3,7 +3,7 @@ export default function filterBooks(books = [], searchTerm = '', selectedGenre =
     return [];
   }
 
-  let filtered = [...books];
+  let filtered = [...books].reverse();
 
   if (searchTerm && searchTerm.trim()) {
     const term = searchTerm.toLowerCase();

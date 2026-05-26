@@ -1,4 +1,4 @@
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, Trash2 } from "lucide-react";
 import Button from "../../../shared/components/ui/Button";
 
 function DeleteModal({
@@ -8,37 +8,39 @@ function DeleteModal({
   isDeleting,
 }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="w-full max-w-md rounded-xl bg-white p-6">
-        <div className="flex items-center gap-3 mb-4 text-red-600">
-          <AlertTriangle className="w-6 h-6" />
-          <h2 className="text-xl font-bold">Delete Book</h2>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-overlay p-4 backdrop-blur-sm">
+      <div className="w-full max-w-md rounded-2xl bg-surface border border-border p-8 shadow-lg">
+        {/* Icon */}
+        <div className="flex items-center justify-center w-14 h-14 mx-auto rounded-2xl bg-danger-muted mb-5">
+          <AlertTriangle className="w-7 h-7 text-danger" />
         </div>
 
-        <p className="mt-4 text-gray-600">
+        {/* Content */}
+        <h2 className="text-xl font-bold text-text text-center mb-2">Delete Book</h2>
+        <p className="text-sm text-text-muted text-center mb-6">
           Are you sure you want to delete{" "}
-          <span className="font-semibold">
-            {book.title}
+          <span className="font-semibold text-text">
+            &ldquo;{book.title}&rdquo;
           </span>
-          ?
+          ? This action cannot be undone.
         </p>
 
-        <div className="mt-6 flex justify-end gap-3">
+        {/* Actions */}
+        <div className="flex justify-center gap-3">
           <Button
+            variant="secondary"
             onClick={onClose}
-            className="bg-gray-500 hover:bg-gray-600"
           >
             Cancel
           </Button>
 
           <Button
+            variant="danger"
             onClick={onConfirm}
             disabled={isDeleting}
-            className="bg-red-600 hover:bg-red-700"
           >
-            {isDeleting
-              ? "Deleting..."
-              : "Delete"}
+            <Trash2 className="w-4 h-4" />
+            {isDeleting ? "Deleting…" : "Delete"}
           </Button>
         </div>
       </div>

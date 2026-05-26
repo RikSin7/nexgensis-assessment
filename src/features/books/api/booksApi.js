@@ -2,7 +2,6 @@ import { api } from "../../../lib/axios";
 
 export const fetchBooks = async () => {
   const { data } = await api.get('/books');
-  console.log("FETCH BOOKS CALLED");
   return data;
 };
 

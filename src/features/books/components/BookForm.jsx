@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { X } from "lucide-react";
+import { X, Save } from "lucide-react";
 
 import Button from "../../../shared/components/ui/Button";
 import Input from "../../../shared/components/ui/Input";
@@ -14,94 +14,109 @@ function BookForm({
     title: "",
     author: "",
     genre: "",
-    publicationYear: "",
+    publicationYear: new Date().getFullYear(),
   });
 
   useEffect(() => {
     if (book) {
       //eslint-disable-next-line
-      setFormData(book);
+      setFormData({
+        title: book.title || '',
+        author: book.author || '',
+        genre: book.genre || '',
+        publicationYear: book.publicationYear || new Date().getFullYear(),
+      });
     }
   }, [book]);
 
   const handleChange = (e) => {
-    setFormData((prev) => ({
+    const { name, value } = e.target;
+    setFormData(prev => ({
       ...prev,
-      [e.target.name]: e.target.value,
+      [name]: name === 'publicationYear' ? parseInt(value) || 0 : value,
     }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    onSubmit({
-      ...formData,
-      publicationYear: Number(
-        formData.publicationYear
-      ),
-    });
+    onSubmit(formData);
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="w-full max-w-md rounded-xl bg-white p-6">
-        <h2 className="mb-6 text-2xl font-bold">
-          {book ? "Edit Book" : "Add Book"}
-        </h2>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-overlay p-4 backdrop-blur-sm">
+      <div className="w-full max-w-md rounded-2xl bg-surface border border-border p-8 shadow-lg animate-in">
+        {/* Header */}
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-xl font-bold text-text">
+            {book ? "Edit Book" : "Add New Book"}
+          </h2>
+          <button
+            onClick={onClose}
+            className="p-1.5 rounded-lg text-text-muted hover:text-text hover:bg-surface-hover transition-colors cursor-pointer"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
 
+        {/* Form */}
         <form
           onSubmit={handleSubmit}
-          className="space-y-4"
+          className="space-y-5"
         >
           <Input
+            label="Title"
             name="title"
-            placeholder="Book title"
+            placeholder="Enter book title"
             value={formData.title}
             onChange={handleChange}
             required
           />
 
           <Input
+            label="Author"
             name="author"
-            placeholder="Author"
+            placeholder="Enter author name"
             value={formData.author}
             onChange={handleChange}
             required
           />
 
           <Input
+            label="Genre"
             name="genre"
-            placeholder="Genre"
+            placeholder="Enter genre"
             value={formData.genre}
             onChange={handleChange}
             required
           />
 
           <Input
+            label="Publication Year"
             name="publicationYear"
             type="number"
-            placeholder="Publication year"
+            placeholder="Enter publication year"
             value={formData.publicationYear}
             onChange={handleChange}
             required
           />
 
-          <div className="flex justify-end gap-3 pt-4">
+          {/* Actions */}
+          <div className="flex justify-end gap-3 pt-2">
             <Button
               type="button"
+              variant="secondary"
               onClick={onClose}
-              className="bg-gray-500 hover:bg-gray-600"
             >
-              <X className="w-5 h-5" />
+              Cancel
             </Button>
 
             <Button
               type="submit"
+              variant="primary"
               disabled={isSubmitting}
             >
-              {isSubmitting
-                ? "Saving..."
-                : "Save"}
+              <Save className="w-4 h-4" />
+              {isSubmitting ? "Saving…" : "Save Book"}
             </Button>
           </div>
         </form>

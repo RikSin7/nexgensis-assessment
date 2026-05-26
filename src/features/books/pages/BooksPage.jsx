@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { Plus, Library } from 'lucide-react';
 import Navbar from '../../../shared/components/layout/Navbar';
 import Container from '../../../shared/components/layout/Container';
 import Button from '../../../shared/components/ui/Button';
@@ -10,6 +11,7 @@ import GenreFilter from '../components/GenreFilter';
 import useBooks from '../hooks/useBooks';
 import useBookMutations from '../hooks/useBookMutations';
 import filterBooks from '../utils/filterBooks';
+import { useDebounce } from '../../../shared/hooks/useDebounce';
 
 function BooksPage() {
   //states
@@ -19,14 +21,22 @@ function BooksPage() {
   const [editingBook, setEditingBook] = useState(null);
   const [deletingBook, setDeletingBook] = useState(null);
 
+  //debouncing the search term
+  const debouncedValue = useDebounce(searchTerm, 300);
+
   //hooks 
   const { books, isLoading, error } = useBooks();
   const { addBook, updateBook, deleteBook, isAdding, isDeleting } = useBookMutations();
 
-  const filteredBooks = filterBooks(books, searchTerm, selectedGenre);
-  const availableGenres = [
-    ...new Set((books ?? []).map(book => book.genre)),
-  ];  
+  //debounced search term
+  const filteredBooks = filterBooks(books, debouncedValue, selectedGenre);
+
+  //available genres
+  const availableGenres = useMemo(() => {
+    return [
+      ...new Set((books ?? []).map(book => book.genre)),
+    ];
+  }, [books]);
 
   //handlers
   const handleAddBook = () => {
@@ -55,52 +65,79 @@ function BooksPage() {
   };
 
   return (
-    <div>
+    <div className="min-h-screen bg-background">
       <Navbar />
-      <Container>
-        <div className="flex justify-between items-center mb-6">
-          <h1 className="text-3xl font-bold text-gray-900">Book Collection</h1>
-          <Button onClick={handleAddBook}>Add New Book</Button>
-        </div>
 
-        <div className="flex flex-col sm:flex-row gap-4 mb-6">
-          <SearchBar value={searchTerm} onChange={setSearchTerm} />
-          <GenreFilter
-            value={selectedGenre}
-            onChange={setSelectedGenre}
-            genres={availableGenres}
+      <main className="py-8 sm:py-10">
+        <Container>
+          {/* Page Header */}
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-bold text-text flex items-center gap-3">
+                <Library className="w-7 h-7 text-primary" />
+                Book Collection
+              </h1>
+              <p className="mt-1 text-sm text-text-muted">
+                Manage your personal library
+              </p>
+            </div>
+
+            <Button onClick={handleAddBook} variant="primary">
+              <Plus className="w-4 h-4" />
+              Add New Book
+            </Button>
+          </div>
+
+          {/* Search & Filter Bar */}
+          <div className="flex flex-col sm:flex-row gap-3 mb-8 p-4 rounded-xl bg-surface border border-border">
+            <SearchBar value={searchTerm} onChange={setSearchTerm} />
+            <GenreFilter
+              value={selectedGenre}
+              onChange={setSelectedGenre}
+              genres={availableGenres}
+            />
+          </div>
+
+          {/* Results count */}
+          {!isLoading && !error && (
+            <p className="text-sm text-text-muted mb-6">
+              Showing <span className="font-semibold text-text">{filteredBooks.length}</span> of{' '}
+              <span className="font-semibold text-text">{books.length}</span> books
+            </p>
+          )}
+
+          {/* Book Grid */}
+          <BookList
+            books={filteredBooks}
+            isLoading={isLoading}
+            error={error}
+            onEdit={handleEditBook}
+            onDelete={setDeletingBook}
           />
-        </div>
 
-        <BookList
-          books={filteredBooks}
-          isLoading={isLoading}
-          error={error}
-          onEdit={handleEditBook}
-          onDelete={setDeletingBook}
-        />
+          {/* Modals */}
+          {isFormOpen && (
+            <BookForm
+              book={editingBook}
+              onSubmit={handleSubmit}
+              onClose={() => {
+                setIsFormOpen(false);
+                setEditingBook(null);
+              }}
+              isSubmitting={isAdding}
+            />
+          )}
 
-        {isFormOpen && (
-          <BookForm
-            book={editingBook}
-            onSubmit={handleSubmit}
-            onClose={() => {
-              setIsFormOpen(false);
-              setEditingBook(null);
-            }}
-            isSubmitting={isAdding}
-          />
-        )}
-
-        {deletingBook && (
-          <DeleteModal
-            book={deletingBook}
-            onConfirm={handleDelete}
-            onClose={() => setDeletingBook(null)}
-            isDeleting={isDeleting}
-          />
-        )}
-      </Container>
+          {deletingBook && (
+            <DeleteModal
+              book={deletingBook}
+              onConfirm={handleDelete}
+              onClose={() => setDeletingBook(null)}
+              isDeleting={isDeleting}
+            />
+          )}
+        </Container>
+      </main>
     </div>
   );
 }

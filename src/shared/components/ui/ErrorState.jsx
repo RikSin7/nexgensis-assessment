@@ -2,10 +2,14 @@ import { AlertCircle } from 'lucide-react';
 
 export default function ErrorState({ message }) {
   return (
-    <div className="text-center py-12">
-      <AlertCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
-      <h3 className="text-lg font-medium text-gray-900 mb-2">Something went wrong</h3>
-      <p className="text-gray-500">{message || 'Failed to load books'}</p>
+    <div className="flex flex-col items-center justify-center py-20 px-4">
+      <div className="flex items-center justify-center w-20 h-20 rounded-2xl bg-danger-muted mb-6">
+        <AlertCircle className="w-10 h-10 text-danger" />
+      </div>
+      <h3 className="text-lg font-semibold text-text mb-2">Something went wrong</h3>
+      <p className="text-sm text-text-muted text-center max-w-sm">
+        {message || 'Failed to load books. Please try again later.'}
+      </p>
     </div>
   );
 }
