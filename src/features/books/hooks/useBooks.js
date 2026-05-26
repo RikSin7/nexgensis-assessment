@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { fetchBooks } from '../api/booksApi';
 
-export function useBooks() {
+export default function useBooks() {
   const {
     data: books = [],
     isLoading,
@@ -13,7 +13,7 @@ export function useBooks() {
   });
 
   return {
-    books,
+    books,  
     isLoading,
     error,
     refetchBooks: refetch,

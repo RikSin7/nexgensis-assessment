@@ -1,4 +1,5 @@
-
-export const BookForm = () => {
+function BookForm() {
   return <div>Book Form</div>;
-};
+}
+
+export default BookForm;
